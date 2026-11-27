@@ -150,14 +150,16 @@ h2 { font-size: clamp(3.2rem, 6.4vw, 6.5rem); }
 .stats-heading-row, .why-heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; margin-bottom: 3.3rem; }
 .stats-heading-row .eyebrow, .why-heading-row .eyebrow { align-items: center; }
 .stats-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(18rem, .85fr); gap: 1rem; }
-.stats-panel { min-width: 0; padding: 1.35rem; border: 1px solid var(--line); border-radius: 1rem; background: color-mix(in srgb, var(--paper), var(--white) 58%); box-shadow: 0 .5rem 1.2rem rgba(32,48,74,.04); }
+.stats-panel { position: relative; min-width: 0; overflow: hidden; padding: 1.35rem; border: 1px solid var(--line); border-radius: 1rem; background: color-mix(in srgb, var(--paper), var(--white) 58%); box-shadow: 0 .5rem 1.2rem rgba(32,48,74,.04); }
+.stats-panel::before { position: absolute; content: ""; inset: 0 0 auto; height: .25rem; background: linear-gradient(90deg, var(--coral-deep), var(--sky-deep)); }
+.dev-stats-panel::before { background: linear-gradient(90deg, var(--sky-deep), var(--accent-layer-strong)); }
 .stats-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; color: var(--coral-deep); }
 .stats-panel-heading > div { display: flex; align-items: center; gap: .65rem; }
 .stats-panel-heading h3 { margin: 0; color: var(--ink); font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: -.03em; }
 .stats-kicker { color: var(--coral-deep); font-family: "Space Grotesk", sans-serif; font-size: .58rem; font-weight: 700; letter-spacing: .1em; }
 .stats-images { display: grid; gap: .8rem; overflow: hidden; }
 .stats-images-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.stats-images img { display: block; width: 100%; min-width: 0; min-height: 10rem; border: 1px solid var(--line); border-radius: .65rem; background: #111a2a; object-fit: cover; }
+.stats-images img { display: block; width: 100%; height: auto; aspect-ratio: 495 / 195; min-width: 0; min-height: 0; padding: .2rem; border: 1px solid var(--line); border-radius: .65rem; background: #111a2a; object-fit: contain; object-position: center; }
 .dev-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; margin-top: .8rem; }
 .dev-metrics div { display: flex; flex-direction: column; gap: .3rem; padding-top: .75rem; border-top: 1px solid var(--line-strong); }
 .dev-metrics strong { color: var(--ink); font-family: "Space Grotesk", sans-serif; font-size: 1.6rem; font-weight: 600; letter-spacing: -.07em; }

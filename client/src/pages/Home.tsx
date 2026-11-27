@@ -16,6 +16,7 @@ import {
   Mail,
   Menu,
   MessageCircle,
+  Music2,
   Phone,
   Radio,
   Rocket,
@@ -38,6 +39,7 @@ import {
 const links = {
   github: "https://github.com/LUST-DEV",
   youtube: "https://www.youtube.com/@LUSTDEV",
+  tiktok: "https://www.tiktok.com/@lustdev666",
   whatsapp: "https://whatsapp.com/channel/0029VbCiqwyBVJl3Jv5T4I15",
   whatsappContact: "https://wa.me/18294786326",
   telegram: "https://t.me/yokubo666",
@@ -470,9 +472,9 @@ export default function Home() {
             </div>
           </div>
           <div className="profile-data" aria-label={t("Repères publics")}>
-            <div><strong>20</strong><span>{t("dépôts publics visibles")}</span></div>
+              <div><strong>13</strong><span>{t("dépôts publics visibles")}</span></div>
             <div><strong>03</strong><span>{t("langages fondamentaux")}</span></div>
-            <div><strong>04</strong><span>{t("canaux officiels")}</span></div>
+            <div><strong>07</strong><span>{t("canaux officiels")}</span></div>
           </div>
           <div className="identity-panel" data-scroll-fade data-fade-side="right" aria-labelledby="identity-title">
             <div className="identity-heading">
@@ -480,9 +482,9 @@ export default function Home() {
               <span className="identity-status"><i /> {t("PROFILE ONLINE")}</span>
             </div>
             <div className="identity-grid">
-              <div><span>{t("Nom")}</span><strong>Joseph</strong></div>
-              <div><span>{t("Prénom")}</span><strong>Lusty Gregoire</strong></div>
-              <div><span>{t("Signature")}</span><strong>joseph</strong></div>
+              <div><span>{t("Nom")}</span><strong>Gregoire</strong></div>
+              <div><span>{t("Prénom")}</span><strong>Lusty Joseph</strong></div>
+              <div><span>{t("Signature")}</span><strong>LUST DEV</strong></div>
               <div><span>{t("Né le")}</span><strong>{t("28 janvier")}</strong></div>
               <div><span>{t("Nationalité")}</span><strong>{t("Haïtien")}</strong></div>
               <div><span>{t("Ville")}</span><strong>{t("Delmas, Haïti")}</strong></div>
@@ -549,7 +551,7 @@ export default function Home() {
           <div className="stats-layout">
             <article className="stats-panel github-stats-panel" data-scroll-fade data-fade-side="left">
               <div className="stats-panel-heading">
-                <div><span className="stats-kicker">01</span><h3>GitHub Stats</h3></div>
+                <div><span className="stats-kicker">01</span><h3>GitHub / LUST-DEV</h3></div>
                 <Github size={18} aria-hidden="true" />
               </div>
               <div className="stats-images stats-images-duo">
@@ -568,7 +570,7 @@ export default function Home() {
             </article>
             <article className="stats-panel dev-stats-panel" data-scroll-fade data-fade-side="right">
               <div className="stats-panel-heading">
-                <div><span className="stats-kicker">02</span><h3>Dev Stats</h3></div>
+                <div><span className="stats-kicker">02</span><h3>Streak / rythme</h3></div>
                 <Code2 size={18} aria-hidden="true" />
               </div>
               <div className="stats-images">
@@ -661,10 +663,11 @@ export default function Home() {
               <p className="eyebrow">{t("RESTER CONNECTÉ")}</p>
               <h2 id="network-title">{t("Choisir")}<br /><span>{t("son canal.")}</span></h2>
               <p>{t("Retrouver LUST DEV selon son rythme : tutoriels vidéo, mises à jour communautaires ou conversations directes.")}</p>
-              <div className="network-signature"><Radio size={16} /> <span>{t("06 CANAUX PUBLICS")}</span></div>
+              <div className="network-signature"><Radio size={16} /> <span>{t("07 CANAUX PUBLICS")}</span></div>
             </div>
             <div className="social-list">
               <SocialLink href={links.youtube} icon={<Youtube size={19} />} label="YouTube" handle={t("@欲LUSTDEV望 · tutoriels")} />
+              <SocialLink href={links.tiktok} icon={<Music2 size={19} />} label="TikTok" handle="@lustdev666 · vidéos courtes" />
               <SocialLink href={links.whatsappContact} icon={<MessageCircle size={19} />} label="WhatsApp" handle={t("Support direct · +1 829 478 6326")} />
               <SocialLink href={links.whatsapp} icon={<MessageCircle size={19} />} label={t("WhatsApp Channel")} handle={t("Canal LUST DEV")} />
               <SocialLink href={links.telegram} icon={<Send size={19} />} label="Telegram" handle="@yokubo666" />

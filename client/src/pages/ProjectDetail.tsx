@@ -69,12 +69,14 @@ const copy = {
 export default function ProjectDetail({ params }: ProjectDetailProps) {
   const { language, t } = useLanguage();
   const project = findProject(params.slug);
+  useEffect(() => {
+    document.title = project
+      ? `${project.name} — ${t(project.type)} | LUST DEV`
+      : "Page introuvable — LUST DEV";
+  }, [project, t]);
   if (!project) return <NotFound />;
 
   const labels = copy[language];
-  useEffect(() => {
-    document.title = `${project.name} — LUST DEV`;
-  }, [project.name]);
 
   return (
     <div className="project-detail-page">
@@ -105,7 +107,7 @@ export default function ProjectDetail({ params }: ProjectDetailProps) {
           <div className="project-detail-code" aria-label={`${project.name} code preview`}>
             <div className="project-detail-code-top"><span>{project.codeLabel}</span><span>● live</span></div>
             <pre><code>{project.codeLines.join("\n")}</code></pre>
-            <div className="project-detail-code-footer"><Code2 size={15} aria-hidden="true" /> {project.proof}</div>
+            <div className="project-detail-code-footer"><Code2 size={15} aria-hidden="true" /> {t(project.proof)}</div>
           </div>
         </section>
 
@@ -118,17 +120,17 @@ export default function ProjectDetail({ params }: ProjectDetailProps) {
             <article className="project-detail-card">
               <span className="project-detail-card-index">01</span>
               <h3>{labels.role}</h3>
-              <p>{project.role}</p>
+              <p>{t(project.role)}</p>
             </article>
             <article className="project-detail-card">
               <span className="project-detail-card-index">02</span>
               <h3>{labels.challenge}</h3>
-              <p>{project.challenge}</p>
+              <p>{t(project.challenge)}</p>
             </article>
             <article className="project-detail-card">
               <span className="project-detail-card-index">03</span>
               <h3>{labels.outcome}</h3>
-              <p>{project.outcome}</p>
+              <p>{t(project.outcome)}</p>
             </article>
           </div>
         </section>
@@ -139,7 +141,7 @@ export default function ProjectDetail({ params }: ProjectDetailProps) {
             <h2 id="project-detail-stack-title">Built in<br /><span>public.</span></h2>
           </div>
           <div className="project-detail-tags">
-            {project.tags.map((tag) => <span className="project-detail-tag" key={tag}>{tag}</span>)}
+            {project.tags.map((tag) => <span className="project-detail-tag" key={tag}>{t(tag)}</span>)}
           </div>
         </section>
 

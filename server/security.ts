@@ -12,7 +12,7 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
   "upgrade-insecure-requests",
   "img-src 'self' data: https://github-profile-summary-cards.vercel.app https://streak-stats.demolab.com",
-  "style-src-elem 'self' https://fonts.googleapis.com",
+  "style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "style-src-attr 'unsafe-inline'",
   "font-src 'self' https://fonts.gstatic.com",
   "script-src 'self' https://www.googletagmanager.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/",

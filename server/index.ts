@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "fs";
 import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -27,7 +28,19 @@ async function startServer() {
 
   app.use(express.static(staticPath));
 
-  // Handle client-side routing - serve index.html for all routes
+  // Serve the matching pre-rendered localized page for extensionless public URLs.
+  app.get("/{*splat}", (req, res, next) => {
+    const normalizedPath = req.path.replace(/\/+$/, "") || "/";
+    const routeFile = normalizedPath === "/" ? "/index.html" : `${normalizedPath}.html`;
+    const staticRoot = path.resolve(staticPath);
+    const candidate = path.resolve(staticRoot, `.${routeFile}`);
+    if (!candidate.startsWith(`${staticRoot}${path.sep}`) || !fs.existsSync(candidate)) {
+      return next();
+    }
+    return res.sendFile(candidate);
+  });
+
+  // Handle unknown client-side routes with the application shell.
   app.get("/{*splat}", (_req, res) => {
     res.sendFile(path.join(staticPath, "index.html"));
   });

@@ -351,7 +351,7 @@ export default function Home() {
             <Github size={15} aria-hidden="true" /> GitHub LUST DEV <ArrowUpRight size={15} aria-hidden="true" />
           </a>
           <div className="language-switcher" aria-label={t("Choisir la langue")}>
-            {(["fr", "en", "es"] as const).map((code) => (
+            {(["fr", "en", "es", "ht"] as const).map((code) => (
               <a className={language === code ? "is-active" : ""} href={localizedPath("/", code)} onClick={closeMenu} key={code}>{code.toUpperCase()}</a>
             ))}
           </div>
@@ -641,7 +641,7 @@ export default function Home() {
               <p className="eyebrow">{t("RESTER CONNECTÉ")}</p>
               <h2 id="network-title">{t("Choisir")}<br /><span>{t("son canal.")}</span></h2>
               <p>{t("Retrouver LUST DEV selon son rythme : tutoriels vidéo, mises à jour communautaires ou conversations directes.")}</p>
-              <div className="network-signature"><Radio size={16} /> <span>{t("04 CANAUX PUBLICS")}</span></div>
+              <div className="network-signature"><Radio size={16} /> <span>{t("06 CANAUX PUBLICS")}</span></div>
             </div>
             <div className="social-list">
               <SocialLink href={links.youtube} icon={<Youtube size={19} />} label="YouTube" handle={t("@欲LUSTDEV望 · tutoriels")} />

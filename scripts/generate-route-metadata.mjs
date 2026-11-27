@@ -36,9 +36,9 @@ const pages = [
     },
     descriptions: {
       fr: "Consultez les conditions générales d’utilisation du portfolio public de LUST DEV.",
-      en: "Read the terms governing use of the public LUST DEV portfolio.",
-      es: "Consulta las condiciones de uso del portafolio público de LUST DEV.",
-      ht: "Li kondisyon pou itilize pòtfèy piblik LUST DEV la.",
+      en: "Read the terms governing use of the public LUST DEV portfolio and its open project pages.",
+      es: "Consulta las condiciones de uso del portafolio público de LUST DEV y sus proyectos abiertos.",
+      ht: "Li kondisyon pou itilize pòtfèy piblik LUST DEV la ak paj pwojè li yo.",
     },
   },
   {
@@ -62,25 +62,25 @@ pages.push(
   {
     suffix: "/projects/lust-xmd",
     titles: {
-      fr: "LUST-XMD — LUST DEV",
-      en: "LUST-XMD — LUST DEV",
-      es: "LUST-XMD — LUST DEV",
-      ht: "LUST-XMD — LUST DEV",
+      fr: "LUST-XMD — Étude de cas JavaScript | LUST DEV",
+      en: "LUST-XMD — JavaScript Bot Toolkit Case Study | LUST DEV",
+      es: "LUST-XMD — Estudio de caso de herramientas JavaScript | LUST DEV",
+      ht: "LUST-XMD — Etid ka zouti bot JavaScript | LUST DEV",
     },
     descriptions: {
       fr: "Étude de cas LUST-XMD : bots, outils JavaScript et automatisation open source par LUST DEV.",
       en: "LUST-XMD case study: JavaScript bots, tools, and open source automation by LUST DEV.",
       es: "Estudio de caso de LUST-XMD: bots, herramientas JavaScript y automatización open source de LUST DEV.",
-      ht: "Etid ka LUST-XMD: bot JavaScript, zouti ak otomatik open source pa LUST DEV.",
+      ht: "Etid ka LUST-XMD: bot JavaScript, zouti ak otomatik open source pou kominote LUST DEV la.",
     },
   },
   {
     suffix: "/projects/savage-hack-check",
     titles: {
-      fr: "SavageHackCheck — LUST DEV",
-      en: "SavageHackCheck — LUST DEV",
-      es: "SavageHackCheck — LUST DEV",
-      ht: "SavageHackCheck — LUST DEV",
+      fr: "SavageHackCheck — Étude de cas Python | LUST DEV",
+      en: "SavageHackCheck — Python Verification Case Study | LUST DEV",
+      es: "SavageHackCheck — Estudio de caso de verificación Python | LUST DEV",
+      ht: "SavageHackCheck — Etid ka verifikasyon Python | LUST DEV",
     },
     descriptions: {
       fr: "Étude de cas SavageHackCheck : scripts Python, vérification et automatisation pratique.",
@@ -92,16 +92,16 @@ pages.push(
   {
     suffix: "/projects/goku-md",
     titles: {
-      fr: "GOKU-MD — LUST DEV",
-      en: "GOKU-MD — LUST DEV",
-      es: "GOKU-MD — LUST DEV",
-      ht: "GOKU-MD — LUST DEV",
+      fr: "GOKU-MD — Étude de cas open source | LUST DEV",
+      en: "GOKU-MD — Open Source JavaScript Case Study | LUST DEV",
+      es: "GOKU-MD — Estudio de caso JavaScript open source | LUST DEV",
+      ht: "GOKU-MD — Etid ka JavaScript open source | LUST DEV",
     },
     descriptions: {
       fr: "Étude de cas GOKU-MD : expérimentation JavaScript, open source et communauté.",
       en: "GOKU-MD case study: JavaScript experimentation, open source, and community.",
       es: "Estudio de caso de GOKU-MD: experimentación JavaScript, código abierto y comunidad.",
-      ht: "Etid ka GOKU-MD: eksperyans JavaScript, open source ak kominote.",
+      ht: "Etid ka GOKU-MD: eksperyans JavaScript, open source ak kominote teknoloji LUST DEV la.",
     },
   },
 );
@@ -173,7 +173,8 @@ try {
 
 const urlEntries = sitemapItems.map(({ route, alternatives }) => {
   const languages = alternatives.map(({ locale, url }) => `    <xhtml:link rel="alternate" hreflang="${locale.code}" href="${url}" />`).join("\n");
-  const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${routeFor(locales[0], route.slice(locales.find((locale) => locale.prefix && route.startsWith(`${locale.prefix}/`))?.prefix.length ?? 0))}" />`;
+  const frenchRoute = route.replace(/^\/(?:en|es|ht)(?=\/|$)/, "") || "/";
+  const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${frenchRoute}" />`;
   return `  <url>\n    <loc>${origin}${route}</loc>\n${languages}\n${xDefault}\n  </url>`;
 }).join("\n");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlEntries}\n</urlset>\n`;

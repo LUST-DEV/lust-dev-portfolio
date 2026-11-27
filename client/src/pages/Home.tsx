@@ -222,6 +222,7 @@ export default function Home() {
   const { theme, toggleTheme } = useTheme();
   const { language, t } = useLanguage();
   const [statsReady, setStatsReady] = useState(false);
+  const [heroSignalIndex, setHeroSignalIndex] = useState(0);
   const statsSectionRef = useRef<HTMLElement | null>(null);
   const pageTitle = {
     fr: "Joseph Lusty Gregoire — LUST DEV",
@@ -229,7 +230,21 @@ export default function Home() {
     es: "Joseph Lusty Gregoire — LUST DEV | Portafolio",
     ht: "Joseph Lusty Gregoire — LUST DEV | Pòtfèy",
   }[language];
+  const heroSignals = [
+    t("Construire des outils utiles"),
+    t("Explorer le web et la cybersécurité"),
+    t("Partager des projets open source"),
+    t("Apprendre en public"),
+  ];
+  const heroSignalFiles = ["tools.ts", "security.ts", "projects.md", "notes.md"];
   useEffect(() => { document.title = pageTitle; }, [pageTitle]);
+  useEffect(() => {
+    setHeroSignalIndex(0);
+    const interval = window.setInterval(() => {
+      setHeroSignalIndex((current) => (current + 1) % heroSignals.length);
+    }, 3000);
+    return () => window.clearInterval(interval);
+  }, [language, heroSignals.length]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showPlanet, setShowPlanet] = useState(false);
   const [earthRotation, setEarthRotation] = useState(0);
@@ -378,6 +393,11 @@ export default function Home() {
             <p className="hero-intro">
               {t("Joseph Gregoire, connu sous le nom de LUST DEV — alias DEV, crée des outils, des bots et des expériences numériques avec une curiosité constante.")}
             </p>
+            <div className="hero-live-signal" aria-live="polite">
+              <span className="hero-live-label"><i /> {t("Signal actif")}</span>
+              <span className="hero-live-copy" key={`${language}-${heroSignalIndex}`}>{heroSignals[heroSignalIndex]}</span>
+              <span className="hero-live-count">0{heroSignalIndex + 1} / 04</span>
+            </div>
             <div className="hero-tags" aria-label={t("Domaines d’activité")}>
               <span className="label-chip">Bots</span>
               <span className="label-chip">{t("Automation")}</span>
@@ -410,9 +430,9 @@ export default function Home() {
               <span className="image-stamp">{t("LUST / SIGNAL")}</span>
             </div>
             <div className="hero-code-panel" aria-label={t("Aperçu du code")}>
-              <div className="hero-code-top"><span><i /><i /><i /></span><small>experience.tsx</small><b>● live</b></div>
+              <div className="hero-code-top"><span><i /><i /><i /></span><small>{heroSignalFiles[heroSignalIndex]}</small><b>● live</b></div>
               <pre><code><span>const</span> experience = {'{'}{`\n  clarity: true,\n  motion: "intentional"\n`}{'}'};</code></pre>
-              <div className="hero-code-foot"><span>✳ crafted with intent</span><span>01 / 03</span></div>
+              <div className="hero-code-foot"><span>✳ crafted with intent</span><span>0{heroSignalIndex + 1} / 04</span></div>
             </div>
             <div className="visual-meta visual-meta-bottom"><span>{t("MADE WITH INTENTION")}</span><span>© LUST DEV</span></div>
           </div>
@@ -626,7 +646,7 @@ export default function Home() {
           <div className="work-footer">
             <div className="texture-panel" aria-hidden="true" />
             <a className="button button-outline" href={links.github} target="_blank" rel="noopener noreferrer">
-              {t("Voir les 20 dépôts")} <Github size={17} aria-hidden="true" />
+              {t("Voir les dépôts publics")} <Github size={17} aria-hidden="true" />
             </a>
           </div>
         </section>

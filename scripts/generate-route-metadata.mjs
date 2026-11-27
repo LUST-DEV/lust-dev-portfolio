@@ -60,18 +60,18 @@ const pages = [
 
 pages.push(
   {
-    suffix: "/projects/lust-xmd",
+    suffix: "/projects/devkit",
     titles: {
-      fr: "LUST-XMD — Étude de cas JavaScript | LUST DEV",
-      en: "LUST-XMD — JavaScript Bot Toolkit Case Study | LUST DEV",
-      es: "LUST-XMD — Estudio de caso de herramientas JavaScript | LUST DEV",
-      ht: "LUST-XMD — Etid ka zouti bot JavaScript | LUST DEV",
+      fr: "Devkit — Boîte à outils TypeScript | LUST DEV",
+      en: "Devkit — TypeScript Developer Toolbox | LUST DEV",
+      es: "Devkit — Caja de herramientas TypeScript | LUST DEV",
+      ht: "Devkit — Bwat zouti TypeScript | LUST DEV",
     },
     descriptions: {
-      fr: "Étude de cas LUST-XMD : bots, outils JavaScript et automatisation open source par LUST DEV.",
-      en: "LUST-XMD case study: JavaScript bots, tools, and open source automation by LUST DEV.",
-      es: "Estudio de caso de LUST-XMD: bots, herramientas JavaScript y automatización open source de LUST DEV.",
-      ht: "Etid ka LUST-XMD: bot JavaScript, zouti ak otomatik open source pou kominote LUST DEV la.",
+      fr: "Étude de cas Devkit : boîte à outils TypeScript locale pour JSON, Base64, UUID, JWT, hash et timestamps.",
+      en: "Devkit case study: a local-first TypeScript toolbox for JSON, Base64, UUID, JWT, hashes, and timestamps.",
+      es: "Estudio de caso de Devkit: caja TypeScript local para JSON, Base64, UUID, JWT, hashes y marcas de tiempo.",
+      ht: "Etid ka Devkit: yon bwat zouti TypeScript lokal pou JSON, Base64, UUID, JWT, hash ak timestamps.",
     },
   },
   {

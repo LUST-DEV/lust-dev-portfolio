@@ -8,8 +8,8 @@ Le profil GitHub public est **LUST-DEV** sous le nom affiché **LUST DEV**. Sa b
 
 | Élément | Observation publique | Usage dans le portfolio |
 |---|---|---|
-| GitHub | 20 dépôts publics et activité récente sur des projets JavaScript, Python et TypeScript | Référence au profil et section des projets visibles |
-| Projets visibles | `Lust-XNXX`, `SavageHackCheck`, `LUST-XMD`, `GOKU-MD`, `mangadex-bot`, `yokubo-learn`, etc. | Évocation prudente des projets d’automatisation et d’outils, sans décrire les fonctions sensibles |
+| GitHub | 13 dépôts publics visibles lors de l’audit, avec une activité récente en TypeScript, JavaScript, Python et Shell | Référence au profil et section des projets visibles |
+| Projets visibles | `Devkit`, `SavageHackCheck`, `GOKU-MD`, `LUMA-STUDIO`, `mangadex-bot`, `yokubo-learn`, etc. | Évocation prudente des projets d’outils, d’automatisation et d’expérimentation open source |
 | YouTube | Chaîne « 欲 𝙇𝙐𝙎𝙏 𝘿𝙀𝙑 望 » avec contenu de tutoriels techniques | Lien externe vers la chaîne officielle |
 | WhatsApp | Canal public « ✆『望』 𝙇𝙪𝙨𝙩 𝘿𝙚𝙫 『欲』 ☭⁶⁶⁶ » | Lien externe vers le canal officiel |
 | Telegram | Canal public « ٩ ✆『望』 𝙇𝙪𝙨𝙩 𝘿𝙚𝙫 『欲』 ☭ ⁶⁶⁶ ۶ » | Lien externe vers le canal officiel |
@@ -36,4 +36,4 @@ L’image fournie par le demandeur sera utilisée comme image de partage social 
 3. https://www.whatsapp.com/channel/0029VbCiqwyBVJl3Jv5T4I15
 4. https://t.me/yokubo666
 
-Révision : 11 août 2026.
+Révision : 27 novembre 2026 — vérification des dépôts publics et des liens du portfolio.

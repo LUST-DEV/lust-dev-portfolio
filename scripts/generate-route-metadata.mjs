@@ -14,16 +14,16 @@ const pages = [
   {
     suffix: "",
     titles: {
-      fr: "LUST DEV Portfolio — Lusty Joseph Gregoire · LUST DEV",
-      en: "LUST DEV Portfolio — Lusty Joseph Gregoire · LUST DEV",
-      es: "LUST DEV Portfolio — Lusty Joseph Gregoire · LUST DEV",
-      ht: "LUST DEV Portfolio — Lusty Joseph Gregoire · LUST DEV",
+      fr: "Lusty Joseph Gregoire — LUST DEV Portfolio",
+      en: "Lusty Joseph Gregoire — LUST DEV Portfolio",
+      es: "Lusty Joseph Gregoire — LUST DEV Portfolio",
+      ht: "Lusty Joseph Gregoire — LUST DEV Portfolio",
     },
     descriptions: {
-      fr: "LUST DEV Portfolio, le site public de Lusty Joseph Gregoire, LUST DEV : projets, développement, outils et canaux officiels.",
-      en: "LUST DEV Portfolio, the public site of Lusty Joseph Gregoire, LUST DEV: development projects, tools, and official channels.",
-      es: "LUST DEV Portfolio, el sitio público de Lusty Joseph Gregoire, LUST DEV: proyectos, desarrollo, herramientas y canales oficiales.",
-      ht: "LUST DEV Portfolio, sit piblik Lusty Joseph Gregoire, LUST DEV: pwojè, devlopman, zouti ak chanèl ofisyèl.",
+      fr: "Lusty Joseph Gregoire, connu sous le nom de LUST DEV : portfolio de développement web, bots, outils, automatisation et projets open source.",
+      en: "Lusty Joseph Gregoire, known as LUST DEV: a portfolio of web development, bots, tools, automation, and open source projects.",
+      es: "Lusty Joseph Gregoire, conocido como LUST DEV: portafolio de desarrollo web, bots, herramientas, automatización y proyectos open source.",
+      ht: "Lusty Joseph Gregoire, yo konnen sou non LUST DEV: pòtfèy devlopman web, bot, zouti, otomatik ak pwojè open source.",
     },
   },
   {

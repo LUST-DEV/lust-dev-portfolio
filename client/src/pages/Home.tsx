@@ -225,10 +225,10 @@ export default function Home() {
   const [heroSignalIndex, setHeroSignalIndex] = useState(0);
   const statsSectionRef = useRef<HTMLElement | null>(null);
   const pageTitle = {
-    fr: "Lusty Joseph Gregoire — LUST DEV",
-    en: "Lusty Joseph Gregoire — LUST DEV | Developer Portfolio",
-    es: "Lusty Joseph Gregoire — LUST DEV | Portafolio",
-    ht: "Lusty Joseph Gregoire — LUST DEV | Pòtfèy",
+    fr: "Lusty Joseph Gregoire — LUST DEV Portfolio",
+    en: "Lusty Joseph Gregoire — LUST DEV Portfolio",
+    es: "Lusty Joseph Gregoire — LUST DEV Portfolio",
+    ht: "Lusty Joseph Gregoire — LUST DEV Portfolio",
   }[language];
   const heroSignals = [
     t("Construire des outils utiles"),
@@ -389,9 +389,9 @@ export default function Home() {
           <div className="hero-gridline" aria-hidden="true" />
           <div className="hero-copy">
             <p className="eyebrow"><span className="pulse-dot" /> {t("Portfolio personnel · LUST DEV")}</p>
-            <h1 id="hero-title">{t("Des idées qui")}<br /><em>{t("prennent forme.")}</em></h1>
+            <h1 id="hero-title">Lusty Joseph Gregoire<br /><em>LUST DEV Portfolio</em></h1>
             <p className="hero-intro">
-              {t("Joseph Gregoire, connu sous le nom de LUST DEV — alias DEV, crée des outils, des bots et des expériences numériques avec une curiosité constante.")}
+              {t("Lusty Joseph Gregoire, connu sous le nom de LUST DEV — alias DEV, crée des outils, des bots et des expériences numériques avec une curiosité constante.")}
             </p>
             <div className="hero-live-signal" aria-live="polite">
               <span className="hero-live-label"><i /> {t("Signal actif")}</span>
@@ -458,10 +458,10 @@ export default function Home() {
           <div className="profile-layout">
             <div className="section-heading-block">
               <p className="eyebrow">{t("À PROPOS DE LUST DEV")}</p>
-              <h2 id="profile-title">Joseph<br /><span>{t("en clair.")}</span></h2>
+              <h2 id="profile-title">Lusty Joseph<br /><span>{t("en clair.")}</span></h2>
             </div>
             <div className="profile-copy">
-              <p className="lead-copy">{t("Né en Haïti le 28 janvier, Joseph Gregoire est passionné par la programmation, la technologie et le hacking éthique.")}</p>
+              <p className="lead-copy">{t("Né en Haïti le 28 janvier, Lusty Joseph Gregoire est passionné par la programmation, la technologie et le hacking éthique.")}</p>
               <p>{t("À 16 ans, il crée son premier projet HTML à Eagle Stream Academy. Depuis, sa curiosité l’amène à comprendre comment les choses fonctionnent, à apprendre chaque jour et à transformer ses découvertes en projets publics.")}</p>
               <p>{t("Connu publiquement sous le nom de")} <strong>LUST DEV</strong>, {t("alias")} <strong>DEV</strong>, {t("il construit une identité ouverte entre code, créativité et culture numérique.")}</p>
               <a className="inline-arrow-link" href={links.github} target="_blank" rel="noopener noreferrer">

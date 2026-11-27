@@ -11,7 +11,7 @@ const content: Record<LegalKind, { title: string; eyebrow: string; intro: string
     eyebrow: "LUST DEV / CGU",
     intro: "Ces conditions encadrent l’utilisation du portfolio public de LUST DEV.",
     sections: [
-      { title: "Objet", body: "Le site présente le travail, les projets et les canaux publics de Joseph Lusty Gregoire, connu sous le nom de LUST DEV. La consultation du site est libre et gratuite." },
+      { title: "Objet", body: "Le site présente le travail, les projets et les canaux publics de Lusty Joseph Gregoire, connu sous le nom de LUST DEV. La consultation du site est libre et gratuite." },
       { title: "Utilisation acceptable", body: "L’utilisateur s’engage à ne pas perturber le fonctionnement du site, contourner ses mesures de sécurité, envoyer des contenus automatisés abusifs ou tenter d’exploiter une vulnérabilité." },
       { title: "Propriété intellectuelle", body: "Les textes, éléments graphiques et créations identifiés comme LUST DEV restent protégés par les droits applicables. Les dépôts GitHub liés conservent leurs propres licences." },
       { title: "Liens externes", body: "Les liens vers GitHub, YouTube, Telegram, WhatsApp et d’autres services mènent vers des plateformes tierces soumises à leurs propres conditions et politiques." },

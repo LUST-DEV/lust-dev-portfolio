@@ -2,13 +2,13 @@
   <a href="https://lust-dev-portfolio.zone.id/">
     <img src="https://capsule-render.vercel.app/api?type=waving&amp;height=180&amp;section=header&amp;text=LUST%20DEV&amp;fontSize=58&amp;fontColor=ffffff&amp;fontAlignY=38&amp;desc=Build%20in%20public%20%E2%80%A2%20Code%20with%20intention&amp;descAlignY=62&amp;descSize=17&amp;animation=fadeIn&amp;color=0:050609,45:102b4c,75:5483b3,100:c09891" alt="Bannière animée LUST DEV" width="100%" />
   </a>
-  <h1>Depodomain · LUST DEV</h1>
-  <p><strong>Joseph Lusty Gregoire · développeur indépendant · identité publique LUST DEV</strong></p>
+  <h1>LUST DEV Portfolio</h1>
+  <p><strong>Lusty Joseph Gregoire · développeur indépendant · identité publique LUST DEV</strong></p>
   <p>
     <img src="https://readme-typing-svg.demolab.com?font=Space+Mono&amp;weight=600&amp;size=18&amp;duration=3200&amp;pause=900&amp;color=7DA0CA&amp;center=true&amp;vCenter=true&amp;width=720&amp;lines=Construire+des+outils+utiles;Explorer+le+web+et+la+cybers%C3%A9curit%C3%A9;Partager+des+projets+open+source;Apprendre+en+public" alt="Présentation animée de LUST DEV" />
   </p>
   <p>
-    <a href="https://lust-dev-portfolio.zone.id/"><img src="https://img.shields.io/badge/Depodomain-Visiter-5483B3?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Visiter Depodomain, le site officiel de LUST DEV" /></a>
+    <a href="https://lust-dev-portfolio.zone.id/"><img src="https://img.shields.io/badge/LUST DEV Portfolio-Visiter-5483B3?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Visiter LUST DEV Portfolio, le site officiel de LUST DEV" /></a>
     <a href="https://github.com/LUST-DEV"><img src="https://img.shields.io/badge/GitHub-LUST--DEV-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Profil GitHub LUST DEV" /></a>
     <a href="https://github.com/LUST-DEV/lust-dev-portfolio/actions"><img src="https://img.shields.io/github/actions/workflow/status/LUST-DEV/lust-dev-portfolio/ci.yml?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white&amp;label=Build" alt="État du build" /></a>
   </p>
@@ -17,12 +17,12 @@
 
 ## À propos
 
-**Depodomain** est le site public de **Joseph Lusty Gregoire**, connu sous l’identité **LUST DEV**. Il rassemble son profil, ses compétences, ses projets publics et ses canaux officiels dans une expérience multilingue, responsive et orientée accessibilité.
+**LUST DEV Portfolio** est le site public de **Lusty Joseph Gregoire**, connu sous l’identité **LUST DEV**. Il rassemble son profil, ses compétences, ses projets publics et ses canaux officiels dans une expérience multilingue, responsive et orientée accessibilité.
 
 L’idée est simple : construire publiquement, documenter les étapes utiles et transformer la curiosité technique en projets que l’on peut réellement explorer.
 
 <p align="center">
-  <a href="https://lust-dev-portfolio.zone.id/"><strong>→ Ouvrir Depodomain, le site officiel de LUST DEV</strong></a>
+  <a href="https://lust-dev-portfolio.zone.id/"><strong>→ Ouvrir LUST DEV Portfolio, le site officiel de LUST DEV</strong></a>
 </p>
 
 ## Ce que je construis
@@ -61,13 +61,13 @@ L’idée est simple : construire publiquement, documenter les étapes utiles et
   <tr>
     <td align="center" width="170">
       <a href="https://github.com/LUST-DEV">
-        <img src="https://avatars.githubusercontent.com/u/233202585?v=4" width="112" height="112" alt="Photo publique de Joseph Lusty Gregoire, compte GitHub LUST-DEV" />
+        <img src="https://avatars.githubusercontent.com/u/233202585?v=4" width="112" height="112" alt="Photo publique de Lusty Joseph Gregoire, compte GitHub LUST-DEV" />
       </a>
     </td>
     <td>
-      <strong>Joseph Lusty Gregoire · LUST DEV</strong><br />
+      <strong>Lusty Joseph Gregoire · LUST DEV</strong><br />
       Les achievements et trophées visibles sont ceux du compte GitHub officiel <a href="https://github.com/LUST-DEV">LUST-DEV</a> uniquement.<br />
-      <a href="https://github.com/LUST-DEV?tab=achievements"><img src="https://img.shields.io/badge/Voir%20mes%20achievements-GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Voir les achievements GitHub de Joseph Lusty Gregoire, compte LUST-DEV" /></a>
+      <a href="https://github.com/LUST-DEV?tab=achievements"><img src="https://img.shields.io/badge/Voir%20mes%20achievements-GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Voir les achievements GitHub de Lusty Joseph Gregoire, compte LUST-DEV" /></a>
     </td>
   </tr>
 </table>
@@ -87,7 +87,7 @@ Les statistiques et cartes sont générées à partir de `LUST-DEV`. GitHub ne f
   <a href="https://github.com/LUST-DEV/SavageHackCheck"><img src="https://github-readme-stats.vercel.app/api/pin/?username=LUST-DEV&amp;repo=SavageHackCheck&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;text_color=C1E8FF" alt="Dépôt SavageHackCheck" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/LUST-DEV/lust-dev-portfolio"><img src="https://github-readme-stats.vercel.app/api/pin/?username=LUST-DEV&amp;repo=lust-dev-portfolio&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;text_color=C1E8FF" alt="Dépôt Depodomain de LUST-DEV" /></a>
+  <a href="https://github.com/LUST-DEV/lust-dev-portfolio"><img src="https://github-readme-stats.vercel.app/api/pin/?username=LUST-DEV&amp;repo=lust-dev-portfolio&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;text_color=C1E8FF" alt="Dépôt LUST DEV Portfolio de LUST-DEV" /></a>
   <a href="https://github.com/LUST-DEV?tab=repositories"><img src="https://img.shields.io/badge/Explorer-tous%20les%20d%C3%A9p%C3%B4ts-C09891?style=for-the-badge&amp;logo=github&amp;logoColor=050609" alt="Explorer tous les dépôts" /></a>
 </p>
 
@@ -134,7 +134,7 @@ pnpm run dev
 
 <table align="center">
   <tr>
-    <td align="center" width="132"><a href="https://lust-dev-portfolio.zone.id/"><img src="assets/portfolio.svg" width="40" height="40" alt="Depodomain" /><br /><sub><strong>Depodomain</strong></sub></a></td>
+    <td align="center" width="132"><a href="https://lust-dev-portfolio.zone.id/"><img src="assets/portfolio.svg" width="40" height="40" alt="LUST DEV Portfolio" /><br /><sub><strong>LUST DEV Portfolio</strong></sub></a></td>
     <td align="center" width="132"><a href="https://github.com/LUST-DEV"><img src="assets/github.svg" width="40" height="40" alt="GitHub LUST-DEV" /><br /><sub><strong>GitHub LUST-DEV</strong></sub></a></td>
     <td align="center" width="132"><a href="https://www.youtube.com/@LUSTDEV"><img src="assets/youtube.svg" width="40" height="40" alt="YouTube LUST DEV" /><br /><sub><strong>YouTube LUST DEV</strong></sub></a></td>
     <td align="center" width="132"><a href="https://t.me/yokubo666"><img src="assets/telegram.svg" width="40" height="40" alt="Telegram LUST DEV" /><br /><sub><strong>Telegram LUST DEV</strong></sub></a></td>

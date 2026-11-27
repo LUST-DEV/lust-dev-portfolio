@@ -225,10 +225,10 @@ export default function Home() {
   const [heroSignalIndex, setHeroSignalIndex] = useState(0);
   const statsSectionRef = useRef<HTMLElement | null>(null);
   const pageTitle = {
-    fr: "Joseph Lusty Gregoire — LUST DEV",
-    en: "Joseph Lusty Gregoire — LUST DEV | Developer Portfolio",
-    es: "Joseph Lusty Gregoire — LUST DEV | Portafolio",
-    ht: "Joseph Lusty Gregoire — LUST DEV | Pòtfèy",
+    fr: "Lusty Joseph Gregoire — LUST DEV",
+    en: "Lusty Joseph Gregoire — LUST DEV | Developer Portfolio",
+    es: "Lusty Joseph Gregoire — LUST DEV | Portafolio",
+    ht: "Lusty Joseph Gregoire — LUST DEV | Pòtfèy",
   }[language];
   const heroSignals = [
     t("Construire des outils utiles"),

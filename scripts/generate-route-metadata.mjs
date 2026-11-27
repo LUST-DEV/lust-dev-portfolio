@@ -14,16 +14,16 @@ const pages = [
   {
     suffix: "",
     titles: {
-      fr: "Joseph Lusty Gregoire — LUST DEV",
-      en: "Joseph Lusty Gregoire — LUST DEV | Developer Portfolio",
-      es: "Joseph Lusty Gregoire — LUST DEV | Portafolio",
-      ht: "Joseph Lusty Gregoire — LUST DEV | Pòtfèy",
+      fr: "Depodomain — Joseph Lusty Gregoire · LUST DEV",
+      en: "Depodomain — Joseph Lusty Gregoire · LUST DEV",
+      es: "Depodomain — Joseph Lusty Gregoire · LUST DEV",
+      ht: "Depodomain — Joseph Lusty Gregoire · LUST DEV",
     },
     descriptions: {
-      fr: "Portfolio de Joseph Lusty Gregoire, LUST DEV : projets, développement, outils et canaux publics.",
-      en: "The portfolio of Joseph Lusty Gregoire, LUST DEV: development projects, tools, and public channels.",
-      es: "Portafolio de Joseph Lusty Gregoire, LUST DEV: proyectos de desarrollo, herramientas y canales públicos.",
-      ht: "Pòtfèy Joseph Lusty Gregoire, LUST DEV: pwojè devlopman, zouti ak chanèl piblik.",
+      fr: "Depodomain, le site public de Joseph Lusty Gregoire, LUST DEV : projets, développement, outils et canaux officiels.",
+      en: "Depodomain, the public site of Joseph Lusty Gregoire, LUST DEV: development projects, tools, and official channels.",
+      es: "Depodomain, el sitio público de Joseph Lusty Gregoire, LUST DEV: proyectos, desarrollo, herramientas y canales oficiales.",
+      ht: "Depodomain, sit piblik Joseph Lusty Gregoire, LUST DEV: pwojè, devlopman, zouti ak chanèl ofisyèl.",
     },
   },
   {

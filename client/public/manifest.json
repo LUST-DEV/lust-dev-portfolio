@@ -1,7 +1,7 @@
 {
-  "name": "LUST DEV — Portfolio public",
-  "short_name": "LUST DEV",
-  "description": "Portfolio public de LUST DEV, développeur indépendant.",
+  "name": "Depodomain — LUST DEV",
+  "short_name": "Depodomain",
+  "description": "Site public de Joseph Lusty Gregoire, connu sous l’identité LUST DEV.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#090909",

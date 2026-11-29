@@ -1,4 +1,3 @@
-// Style system: Forge rouge / terminal éditorial — charbon, rouge LUST, ivoire, rail latéral et micro-interactions brèves.
 import { useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -58,8 +57,8 @@ function DeferredParticles() {
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <LanguageProvider>
+    <LanguageProvider>
+      <ErrorBoundary>
         <ThemeProvider defaultTheme="dark" switchable>
           <div className="app-root">
             <DeferredParticles />
@@ -74,7 +73,7 @@ export default function App() {
             </div>
           </div>
         </ThemeProvider>
-      </LanguageProvider>
-    </ErrorBoundary>
+      </ErrorBoundary>
+    </LanguageProvider>
   );
 }

@@ -4,8 +4,8 @@
   "description": "Site public de Lusty Joseph Gregoire, connu sous l’identité LUST DEV.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090909",
-  "theme_color": "#ff3b1f",
+  "background_color": "#050609",
+  "theme_color": "#050609",
   "icons": [{
     "src": "favicon.png",
     "sizes": "512x512",

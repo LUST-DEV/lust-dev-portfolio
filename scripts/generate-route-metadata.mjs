@@ -117,6 +117,13 @@ function routeFor(locale, suffix) {
   return `${locale.prefix}${suffix}` || "/";
 }
 
+const notFoundMetadata = {
+  fr: { title: "Page introuvable — LUST DEV", description: "Cette page du portfolio LUST DEV est introuvable." },
+  en: { title: "Page not found — LUST DEV", description: "This LUST DEV portfolio page could not be found." },
+  es: { title: "Página no encontrada — LUST DEV", description: "No se encontró esta página del portafolio LUST DEV." },
+  ht: { title: "Paj la pa jwenn — LUST DEV", description: "Paj sa a nan pòtfèy LUST DEV la pa jwenn." },
+};
+
 const htmlTemplate = await readFile(join(outputDir, "index.html"), "utf8");
 const sitemapItems = [];
 const vite = await createServer({
@@ -167,6 +174,31 @@ try {
       sitemapItems.push({ route, alternatives: alternates });
     }
   }
+
+  for (const locale of locales) {
+    const route = routeFor(locale, "/404");
+    const metadata = notFoundMetadata[locale.code];
+    const canonical = `${origin}${route}`;
+    let html = htmlTemplate;
+    html = setTag(html, /<html lang="[^"]+">/, `<html lang="${locale.htmlLang}">`, "404 html lang");
+    html = setTag(html, /<title>[^<]*<\/title>/, `<title>${escaped(metadata.title)}</title>`, "404 title");
+    html = setTag(html, /<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escaped(metadata.description)}" />`, "404 description");
+    html = setTag(html, /<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex, nofollow" />', "404 robots");
+    html = setTag(html, /<meta property="og:locale" content="[^"]*"\s*\/>/, `<meta property="og:locale" content="${locale.ogLocale}" />`, "404 Open Graph locale");
+    html = setTag(html, /<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escaped(metadata.title)}" />`, "404 Open Graph title");
+    html = setTag(html, /<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escaped(metadata.description)}" />`, "404 Open Graph description");
+    html = setTag(html, /<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonical}" />`, "404 Open Graph URL");
+    html = setTag(html, /<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escaped(metadata.title)}" />`, "404 Twitter title");
+    html = setTag(html, /<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escaped(metadata.description)}" />`, "404 Twitter description");
+    html = setTag(html, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonical}" />`, "404 canonical");
+    html = html.replaceAll('src="./', 'src="/').replaceAll('href="./', 'href="/');
+    const renderedBody = render(route);
+    if (!renderedBody.includes("404")) throw new Error(`Prerendered 404 body missing for ${route}`);
+    html = setTag(html, /<div id="root"><\/div>/, `<div id="root">${renderedBody}</div>`, "404 React root");
+    const filePath = locale.prefix ? join(outputDir, locale.code, "404.html") : join(outputDir, "404.html");
+    await mkdir(dirname(filePath), { recursive: true });
+    await writeFile(filePath, html);
+  }
 } finally {
   await vite.close();
 }
@@ -179,4 +211,3 @@ const urlEntries = sitemapItems.map(({ route, alternatives }) => {
 }).join("\n");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlEntries}\n</urlset>\n`;
 await writeFile(join(outputDir, "sitemap.xml"), sitemap);
-console.log(`Generated ${sitemapItems.length} localized HTML routes and sitemap alternates.`);

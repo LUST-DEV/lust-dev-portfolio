@@ -41,15 +41,20 @@ async function startServer() {
   });
 
   // Handle unknown client-side routes with the application shell.
-  app.get("/{*splat}", (_req, res) => {
-    res.sendFile(path.join(staticPath, "index.html"));
+  app.get("/{*splat}", (req, res, next) => {
+    if (!req.get("accept")?.includes("text/html") || path.extname(req.path)) return next();
+    const locale = req.path.split("/")[1];
+    const localizedDirectory = ["en", "es", "ht"].includes(locale) ? locale : "";
+    const notFoundPage = path.resolve(staticPath, localizedDirectory, "404.html");
+    if (!notFoundPage.startsWith(`${path.resolve(staticPath)}${path.sep}`) || !fs.existsSync(notFoundPage)) {
+      return res.sendStatus(404);
+    }
+    return res.status(404).sendFile(notFoundPage);
   });
 
   const port = process.env.PORT || 3000;
 
-  server.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}/`);
-  });
+  server.listen(port);
 }
 
 startServer().catch(console.error);

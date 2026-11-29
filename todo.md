@@ -1,6 +1,6 @@
 # Révision — LUST DEV
 
-## À faire
+## Historique des travaux déclarés réalisés
 
 ## Langues, README et sitemap
 

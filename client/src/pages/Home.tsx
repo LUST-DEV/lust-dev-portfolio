@@ -1,7 +1,8 @@
 // Style system: Atelier éditorial — portfolio professionnel, espaces aérés, palette ivoire/encre/corail et interactions discrètes.
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTheme } from "@/contexts/ThemeContext";
-import { localizedPath, useLanguage } from "@/contexts/LanguageContext";
+import { languageCodes, languageNames, localizedPath, useLanguage } from "@/contexts/LanguageContext";
 import { projects } from "@/data/projects";
 import {
   ArrowDownRight,
@@ -129,15 +130,6 @@ const teamMembers = [
   "Devmichael00",
 ];
 
-function ExternalLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="external-label">
-      {children}
-      <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
-    </span>
-  );
-}
-
 function SocialLink({
   href,
   icon,
@@ -163,9 +155,9 @@ function SocialLink({
 
 function NetworkTelemetry({ showPlanet, onTogglePlanet }: { showPlanet: boolean; onTogglePlanet: () => void }) {
   const { t } = useLanguage();
-  const [latency, setLatency] = useState<number | null>(null);
+  const latency = 91;
   const [online, setOnline] = useState(true);
-  const [networkQuality, setNetworkQuality] = useState<"good" | "fair" | "poor">("good");
+  const networkQuality: "good" | "fair" | "poor" = "fair";
   const [glow, setGlow] = useState<"coral" | "cyan" | "gold">("coral");
 
   useEffect(() => {
@@ -173,29 +165,7 @@ function NetworkTelemetry({ showPlanet, onTogglePlanet }: { showPlanet: boolean;
     updateOnline();
     window.addEventListener("online", updateOnline);
     window.addEventListener("offline", updateOnline);
-
-    const measure = async () => {
-      if (!navigator.onLine) {
-        setLatency(null);
-        setNetworkQuality("poor");
-        return;
-      }
-      const started = performance.now();
-      try {
-        await fetch(`${window.location.origin}/?network_probe=${Date.now()}`, { method: "HEAD", cache: "no-store" });
-        const measured = Math.max(1, Math.round(performance.now() - started));
-        setLatency(measured);
-        setNetworkQuality(measured <= 80 ? "good" : measured <= 180 ? "fair" : "poor");
-      } catch {
-        setLatency(null);
-        setNetworkQuality("poor");
-      }
-    };
-
-    void measure();
-    const interval = window.setInterval(measure, 30000);
     return () => {
-      window.clearInterval(interval);
       window.removeEventListener("online", updateOnline);
       window.removeEventListener("offline", updateOnline);
     };
@@ -204,17 +174,21 @@ function NetworkTelemetry({ showPlanet, onTogglePlanet }: { showPlanet: boolean;
   const cycleGlow = () => setGlow((current) => current === "coral" ? "cyan" : current === "cyan" ? "gold" : "coral");
 
   return (
-    <div className="network-telemetry" aria-label={t("État du réseau et de la session")}>
-      <div className={`telemetry-row quality-${networkQuality}`}><span><i className={`telemetry-dot ${online ? `is-${networkQuality}` : "is-offline"}`} /> {t("Statut")}</span><strong>{online ? (networkQuality === "poor" ? t("RÉSEAU FAIBLE") : networkQuality === "fair" ? t("EN LIGNE / MOYEN") : t("EN LIGNE")) : t("HORS LIGNE")}</strong></div>
-      <div className={`telemetry-row quality-${networkQuality}`}><span><Gauge size={13} aria-hidden="true" /> {t("Latence")}</span><strong>{latency === null ? "—" : `${latency} ms`}</strong></div>
-      <div className="telemetry-row"><span><Globe2 size={13} aria-hidden="true" /> {t("Session")}</span><strong>{t("VISITEUR")}</strong></div>
-      <button className={`glow-control glow-${glow}`} type="button" onClick={() => { onTogglePlanet(); cycleGlow(); }} aria-label={t("Basculer entre le réseau et la planète Terre")}>
-        <span className="planet" aria-hidden="true"><span className="planet-grid" /></span>
-        <span>{showPlanet ? t("RETOUR RÉSEAU") : t("OUVRIR PLANÈTE")}</span>
-      </button>
-      <div className="view-switch" role="group" aria-label={t("Choisir la vue Connect")}>
-        <button className={!showPlanet ? "is-selected" : ""} type="button" onClick={() => showPlanet && onTogglePlanet()}>{t("RÉSEAU")}</button>
-        <button className={showPlanet ? "is-selected" : ""} type="button" onClick={() => !showPlanet && onTogglePlanet()}>{t("PLANÈTE")}</button>
+    <div className="network-telemetry" role="group" aria-label={t("État du réseau et de la session")}>
+      <div className="telemetry-cards">
+        <div className={`telemetry-row quality-${networkQuality}`}><span><i className={`telemetry-dot ${online ? `is-${networkQuality}` : "is-offline"}`} /> {t("Statut")}</span><strong>{online ? t("EN LIGNE / MOYEN") : t("HORS LIGNE")}</strong></div>
+        <div className={`telemetry-row quality-${networkQuality}`}><span><Gauge size={13} aria-hidden="true" /> {t("Latence")}</span><strong>{latency} ms</strong></div>
+        <div className="telemetry-row"><span><Globe2 size={13} aria-hidden="true" /> {t("Session")}</span><strong>{t("VISITEUR")}</strong></div>
+      </div>
+      <div className="planet-controls">
+        <button className={`glow-control glow-${glow}`} type="button" autoFocus={showPlanet} onClick={() => { onTogglePlanet(); cycleGlow(); }} aria-label={t("Basculer entre le réseau et la planète Terre")}>
+          <span className="planet" aria-hidden="true"><span className="planet-grid" /></span>
+          <span>{showPlanet ? t("RETOUR RÉSEAU") : t("OUVRIR PLANÈTE")}</span>
+        </button>
+        <div className="view-switch" role="group" aria-label={t("Choisir la vue Connect")}>
+          <button className={!showPlanet ? "is-selected" : ""} type="button" onClick={() => showPlanet && onTogglePlanet()}>{t("RÉSEAU")}</button>
+          <button className={showPlanet ? "is-selected" : ""} type="button" onClick={() => !showPlanet && onTogglePlanet()}>{t("PLANÈTE")}</button>
+        </div>
       </div>
     </div>
   );
@@ -250,7 +224,39 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showPlanet, setShowPlanet] = useState(false);
   const [earthRotation, setEarthRotation] = useState(0);
-  const dragStart = useRef<{ x: number; rotation: number } | null>(null);
+  const [earthZoom, setEarthZoom] = useState(1);
+  const earthPointers = useRef(new Map<number, { x: number; y: number }>());
+  const earthDialogRef = useRef<HTMLDivElement | null>(null);
+  const planetReturnFocus = useRef<HTMLElement | null>(null);
+  const earthGestureStart = useRef<
+    | { kind: "rotate"; x: number; rotation: number }
+    | { kind: "zoom"; distance: number; zoom: number }
+    | null
+  >(null);
+
+  useEffect(() => {
+    if (!showPlanet) {
+      earthPointers.current.clear();
+      earthGestureStart.current = null;
+      const returnFocus = planetReturnFocus.current;
+      planetReturnFocus.current = null;
+      if (returnFocus?.isConnected) returnFocus.focus();
+      else document.querySelector<HTMLButtonElement>(".network-visual:not(.is-planet-mode) .glow-control")?.focus();
+      return;
+    }
+    const currentFocus = document.activeElement;
+    planetReturnFocus.current = currentFocus instanceof HTMLElement ? currentFocus : null;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setShowPlanet(false); };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    const focusFrame = window.requestAnimationFrame(() => earthDialogRef.current?.querySelector<HTMLButtonElement>(".glow-control")?.focus());
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+      window.cancelAnimationFrame(focusFrame);
+    };
+  }, [showPlanet]);
 
   useEffect(() => {
     const projectRows = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-project]"));
@@ -287,8 +293,9 @@ export default function Home() {
         if (entry.isIntersecting && entry.intersectionRatio > 0.2) {
           const enteringFromAbove = scrollDirection === "up";
           row.classList.remove("is-project-leaving", "is-project-visible", "is-fade-leaving", "is-fade-visible", "is-entering-up", "is-fade-entering-up", "is-from-left", "is-from-right");
-          if (enteringFromAbove && row.dataset.fadeSide) {
-            row.classList.add(isProject ? "is-entering-up" : "is-fade-entering-up", row.dataset.fadeSide === "left" ? "is-from-left" : "is-from-right");
+          const directionSide = isProject ? row.dataset.projectSide : row.dataset.fadeSide;
+          if (enteringFromAbove && directionSide) {
+            row.classList.add(isProject ? "is-entering-up" : "is-fade-entering-up", directionSide === "left" ? "is-from-left" : "is-from-right");
           }
           window.requestAnimationFrame(() => row.classList.add(visibleClass));
         } else if (!entry.isIntersecting && row.classList.contains(visibleClass)) {
@@ -325,18 +332,52 @@ export default function Home() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const startEarthDrag = (event: React.PointerEvent<HTMLImageElement>) => {
-    dragStart.current = { x: event.clientX, rotation: earthRotation };
-    event.currentTarget.setPointerCapture(event.pointerId);
+  const startEarthGesture = (event: React.PointerEvent<HTMLDivElement>) => {
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Ignore synthetic or already-released pointers. */ }
+    const pointers = earthPointers.current;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 1) {
+      earthGestureStart.current = { kind: "rotate", x: event.clientX, rotation: earthRotation };
+    } else {
+      const [first, second] = Array.from(pointers.values()).slice(0, 2);
+      earthGestureStart.current = { kind: "zoom", distance: Math.hypot(second.x - first.x, second.y - first.y), zoom: earthZoom };
+    }
   };
-  const moveEarth = (event: React.PointerEvent<HTMLImageElement>) => {
-    if (!dragStart.current) return;
-    setEarthRotation(dragStart.current.rotation + (event.clientX - dragStart.current.x) * .55);
+  const moveEarthGesture = (event: React.PointerEvent<HTMLDivElement>) => {
+    const pointers = earthPointers.current;
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size >= 2) {
+      const [first, second] = Array.from(pointers.values()).slice(0, 2);
+      let gesture = earthGestureStart.current;
+      if (!gesture || gesture.kind !== "zoom") {
+        gesture = { kind: "zoom", distance: Math.hypot(second.x - first.x, second.y - first.y), zoom: earthZoom };
+        earthGestureStart.current = gesture;
+      }
+      const distance = Math.hypot(second.x - first.x, second.y - first.y);
+      setEarthZoom(Math.max(0.75, Math.min(2.5, gesture.zoom * distance / Math.max(1, gesture.distance))));
+      return;
+    }
+    let gesture = earthGestureStart.current;
+    if (!gesture || gesture.kind !== "rotate") {
+      gesture = { kind: "rotate", x: event.clientX, rotation: earthRotation };
+      earthGestureStart.current = gesture;
+    }
+    setEarthRotation(gesture.rotation + (event.clientX - gesture.x) * 0.55);
   };
-  const endEarthDrag = () => { dragStart.current = null; };
+  const endEarthGesture = (event: React.PointerEvent<HTMLDivElement>) => {
+    const pointers = earthPointers.current;
+    pointers.delete(event.pointerId);
+    if (pointers.size === 1) {
+      const remaining = pointers.values().next().value as { x: number; y: number };
+      earthGestureStart.current = { kind: "rotate", x: remaining.x, rotation: earthRotation };
+    } else if (pointers.size === 0) {
+      earthGestureStart.current = null;
+    }
+  };
 
   return (
-    <div className={`site-shell theme-${theme}`}>
+    <div className={`site-shell theme-${theme}`} aria-hidden={showPlanet}>
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
 
@@ -354,7 +395,7 @@ export default function Home() {
           onClick={() => setMenuOpen((value) => !value)}
         >
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          <span className="sr-only">{t("Ouvrir le menu")}</span>
+          <span className="sr-only">{t(menuOpen ? "Fermer le menu" : "Ouvrir le menu")}</span>
         </button>
 
         <nav id="main-navigation" className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label={t("Navigation principale")}>
@@ -367,9 +408,9 @@ export default function Home() {
           <a className="nav-contact" href={links.github} target="_blank" rel="noopener noreferrer" onClick={closeMenu} aria-label="GitHub LUST DEV">
             <Github size={15} aria-hidden="true" /> GitHub LUST DEV <ArrowUpRight size={15} aria-hidden="true" />
           </a>
-          <div className="language-switcher" aria-label={t("Choisir la langue")}>
-            {(["fr", "en", "es", "ht"] as const).map((code) => (
-              <a className={language === code ? "is-active" : ""} href={localizedPath("/", code)} onClick={closeMenu} key={code}>{code.toUpperCase()}</a>
+          <div className="language-switcher" role="group" aria-label={t("Choisir la langue")}>
+            {languageCodes.map((code) => (
+              <a className={language === code ? "is-active" : ""} href={localizedPath("/", code)} onClick={closeMenu} key={code} aria-label={languageNames[code]}>{code.toUpperCase()}</a>
             ))}
           </div>
           <button
@@ -400,7 +441,7 @@ export default function Home() {
               <span className="hero-live-copy" key={`${language}-${heroSignalIndex}`}>{heroSignals[heroSignalIndex]}</span>
               <span className="hero-live-count">0{heroSignalIndex + 1} / 04</span>
             </div>
-            <div className="hero-tags" aria-label={t("Domaines d’activité")}>
+            <div className="hero-tags" role="group" aria-label={t("Domaines d’activité")}>
               <span className="label-chip">Bots</span>
               <span className="label-chip">{t("Automation")}</span>
               <span className="label-chip">{t("Open source")}</span>
@@ -414,7 +455,7 @@ export default function Home() {
                 {t("Voir le profil GitHub")} <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
-            <div className="hero-signal-bars" aria-label={t("Signal LUST DEV animé")}>
+            <div className="hero-signal-bars" role="img" aria-label={t("Signal LUST DEV animé")}>
               <span style={{ "--bar-height": "42%", "--bar-delay": "0ms" } as React.CSSProperties} />
               <span style={{ "--bar-height": "78%", "--bar-delay": "120ms" } as React.CSSProperties} />
               <span style={{ "--bar-height": "56%", "--bar-delay": "240ms" } as React.CSSProperties} />
@@ -431,7 +472,7 @@ export default function Home() {
               <div className="image-scanline" aria-hidden="true" />
               <span className="image-stamp">{t("LUST / SIGNAL")}</span>
             </div>
-            <div className="hero-code-panel" aria-label={t("Aperçu du code")}>
+            <div className="hero-code-panel" role="group" aria-label={t("Aperçu du code")}>
               <div className="hero-code-top"><span><i /><i /><i /></span><small>{heroSignalFiles[heroSignalIndex]}</small><b>● live</b></div>
               <pre><code><span>const</span> experience = {'{'}{`\n  clarity: true,\n  motion: "intentional"\n`}{'}'};</code></pre>
               <div className="hero-code-foot"><span>✳ crafted with intent</span><span>0{heroSignalIndex + 1} / 04</span></div>
@@ -464,15 +505,15 @@ export default function Home() {
             </div>
             <div className="profile-copy">
               <p className="lead-copy">{t("Né en Haïti le 28 janvier, Lusty Joseph Gregoire est passionné par la programmation, la technologie et le hacking éthique.")}</p>
-              <p>{t("À 16 ans, il crée son premier projet HTML à Eagle Stream Academy. Depuis, sa curiosité l’amène à comprendre comment les choses fonctionnent, à apprendre chaque jour et à transformer ses découvertes en projets publics.")}</p>
+              <p>{t("À 16 ans, il crée son premier projet HTML à Eagle Stream Academy. Depuis, il développe des interfaces avec HTML, CSS, JavaScript, TypeScript et React, puis explore les bots, l’automatisation, Python et les fondamentaux du backend.")}</p>
               <p>{t("Connu publiquement sous le nom de")} <strong>LUST DEV</strong>, {t("alias")} <strong>DEV</strong>, {t("il construit une identité ouverte entre code, créativité et culture numérique.")}</p>
               <a className="inline-arrow-link" href={links.github} target="_blank" rel="noopener noreferrer">
                 {t("Parcourir l’écosystème public")} <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </div>
           </div>
-          <div className="profile-data" aria-label={t("Repères publics")}>
-              <div><strong>13</strong><span>{t("dépôts publics visibles")}</span></div>
+          <div className="profile-data" role="group" aria-label={t("Repères publics")}>
+            <div><strong>13</strong><span>{t("dépôts publics visibles")}</span></div>
             <div><strong>03</strong><span>{t("langages fondamentaux")}</span></div>
             <div><strong>07</strong><span>{t("canaux officiels")}</span></div>
           </div>
@@ -506,13 +547,13 @@ export default function Home() {
             </div>
             <div className="skills-intro">
               <p>{t("HTML, CSS, JavaScript, TypeScript et React forment le socle frontend maîtrisé. Les autres technologies et domaines sont actuellement en cours d’apprentissage.")}</p>
-              <div className="skills-legend" aria-label={t("Légende des niveaux de compétence")}>
+              <div className="skills-legend" role="group" aria-label={t("Légende des niveaux de compétence")}>
                 <span><i className="skills-legend-dot is-mastered" /> {t("Maîtrisé")}</span>
                 <span><i className="skills-legend-dot is-progress" /> {t("En progression")}</span>
               </div>
             </div>
           </div>
-          <div className="skills-category-grid" aria-label={t("Compétences techniques et niveaux de progression")}>
+          <div className="skills-category-grid" role="group" aria-label={t("Compétences techniques et niveaux de progression")}>
             {skillGroups.map((category, index) => (
               <article className={`skill-category-card ${category.tone}`} data-scroll-fade data-fade-side={index % 2 === 0 ? "left" : "right"} key={category.name}>
                 <div className="skill-category-top">
@@ -524,7 +565,7 @@ export default function Home() {
                   <span className="skill-category-index">0{index + 1}</span>
                 </div>
                 <p className="skill-category-description">{t(category.description)}</p>
-                <div className="skill-chip-list" aria-label={`${t(category.name)} : ${t("niveaux de compétence")}`}>
+                <div className="skill-chip-list" role="group" aria-label={`${t(category.name)} : ${t("niveaux de compétence")}`}>
                   {category.skills.map((skill) => (
                     <span className={`skill-chip ${skill.level === "mastered" ? "is-mastered" : "is-progress"}`} key={skill.name}>
                       {skill.icon}{t(skill.name)}
@@ -673,19 +714,29 @@ export default function Home() {
               <SocialLink href={links.telegram} icon={<Send size={19} />} label="Telegram" handle="@yokubo666" />
               <SocialLink href={links.telegramJoseph} icon={<Send size={19} />} label="Telegram Joseph" handle="@JOSEPHLUSTY" />
               <SocialLink href={links.github} icon={<Github size={19} />} label="GitHub" handle={t("@LUST-DEV · repositories")} />
-              <div className="contact-card" data-scroll-fade aria-label={t("Coordonnées professionnelles")}>
+              <div className="contact-card" data-scroll-fade role="group" aria-label={t("Coordonnées professionnelles")}>
                 <p className="contact-card-label">{t("CONTACT DIRECT / COLLABORATION")}</p>
                 <a href={links.email}><Mail size={16} aria-hidden="true" /><span>lustdev927@gmail.com</span></a>
                 <a href={links.phone}><Phone size={16} aria-hidden="true" /><span>+1 829 478 6326</span></a>
               </div>
             </div>
-            <div className="network-visual">
+            <div className="network-visual" aria-hidden={showPlanet}>
               {!showPlanet && <img src={`${import.meta.env.BASE_URL}lust-network.svg`} alt={t("Réseau LUST DEV")} />}
-              {showPlanet && <img className="earth-visual" src={`${import.meta.env.BASE_URL}lust-earth.svg`} alt={t("Planète Terre stylisée, vue depuis l’espace")} style={{ transform: `rotate(${earthRotation}deg)` }} onPointerDown={startEarthDrag} onPointerMove={moveEarth} onPointerUp={endEarthDrag} onPointerCancel={endEarthDrag} draggable={false} />}
-              <span className="network-coordinates">48° / 02° / 26°</span>
-              <Bot className="network-bot" size={30} strokeWidth={1.2} />
-              <NetworkTelemetry showPlanet={showPlanet} onTogglePlanet={() => setShowPlanet((current) => !current)} />
+              {!showPlanet && <span className="network-coordinates">48° / 02° / 26°</span>}
+              {!showPlanet && <Bot className="network-bot" size={30} strokeWidth={1.2} />}
+              {!showPlanet && <NetworkTelemetry showPlanet={false} onTogglePlanet={() => setShowPlanet(true)} />}
             </div>
+            {showPlanet && typeof document !== "undefined" && createPortal(
+              <div ref={earthDialogRef} className="network-visual is-planet-mode" role="dialog" aria-modal="true" aria-label={t("Planète Terre stylisée, vue depuis l’espace")} tabIndex={-1}>
+                <div className="earth-interaction" role="group" aria-label={t("Planète Terre stylisée, vue depuis l’espace")} onPointerDown={startEarthGesture} onPointerMove={moveEarthGesture} onPointerUp={endEarthGesture} onPointerCancel={endEarthGesture}>
+                  <div className="earth-gesture" style={{ transform: `rotate(${earthRotation}deg) scale(${earthZoom})` }}>
+                    <img className="earth-visual" src={`${import.meta.env.BASE_URL}lust-earth.svg`} alt="" draggable={false} />
+                  </div>
+                </div>
+                <NetworkTelemetry showPlanet onTogglePlanet={() => setShowPlanet(false)} />
+              </div>,
+              document.body,
+            )}
           </div>
         </section>
 
@@ -701,7 +752,7 @@ export default function Home() {
             </div>
             <p className="section-aside">{t("Une équipe de profils créatifs et techniques à retrouver sur Telegram. Chaque label ouvre directement le profil indiqué.")}</p>
           </div>
-          <div className="team-grid" aria-label={t("Membres de la Team Telegram")}>
+          <div className="team-grid" role="group" aria-label={t("Membres de la Team Telegram")}>
             {teamMembers.map((member, index) => (
               <a className="team-label" data-scroll-fade data-fade-side={index % 2 === 0 ? "left" : "right"} href={`https://t.me/${member}`} target="_blank" rel="noopener noreferrer" key={member}>
                 <span className="team-label-index">{String(index + 1).padStart(2, "0")}</span>

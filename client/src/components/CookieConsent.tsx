@@ -70,7 +70,7 @@ export default function CookieConsent() {
         {showDetails && (
           <div className="cookie-details">
             <p>{t("Nécessaires : consentement et préférences d’interface. Ils permettent au site de fonctionner.")}</p>
-            <p>{t("Non essentiels : aucun service de mesure, publicité ou reCAPTCHA n’est chargé actuellement.")}</p>
+            <p>{t("Non essentiels : Google Analytics se charge uniquement après consentement et si un identifiant est configuré. reCAPTCHA n’est pas chargé actuellement.")}</p>
           </div>
         )}
       </div>

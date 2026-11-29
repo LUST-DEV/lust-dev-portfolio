@@ -54,9 +54,8 @@ export function rateLimit(req: Request, res: Response, next: NextFunction) {
   const current = requestCounts.get(ip);
 
   if (!current && requestCounts.size >= MAX_TRACKED_CLIENTS) {
-    return res
-      .status(503)
-      .json({ error: "Service temporairement indisponible." });
+    const leastRecentlySeenIp = requestCounts.keys().next().value;
+    if (leastRecentlySeenIp) requestCounts.delete(leastRecentlySeenIp);
   }
 
   if (!current || current.resetAt <= now) {
@@ -64,6 +63,8 @@ export function rateLimit(req: Request, res: Response, next: NextFunction) {
     return next();
   }
   current.count += 1;
+  requestCounts.delete(ip);
+  requestCounts.set(ip, current);
   if (current.count > MAX_REQUESTS_PER_WINDOW) {
     res.setHeader("Retry-After", "60");
     return res

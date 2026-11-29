@@ -23,11 +23,11 @@ Le profil GitHub public est **LUST-DEV** sous le nom affiché **LUST DEV**. Sa b
 
 ## Ligne éditoriale retenue
 
-Le site sera en français avec quelques intitulés internationaux lisibles. Il présentera LUST DEV comme un développeur indépendant centré sur les outils, l’automatisation et les bots, mettra en avant les profils publics et invitera à explorer les projets. La description exclura toute promesse de services, toute affirmation non vérifiable et tout contenu qui pourrait encourager l’accès non autorisé à des services ou systèmes.
+Le site propose le français, l’anglais, l’espagnol et le créole haïtien. Il présente LUST DEV comme un développeur indépendant centré sur les outils, l’automatisation et les bots, met en avant les profils publics et invite à explorer les projets. La description exclut toute promesse de services, toute affirmation non vérifiable et tout contenu qui pourrait encourager l’accès non autorisé à des services ou systèmes.
 
 ## Identité visuelle
 
-L’image fournie par le demandeur sera utilisée comme image de partage social et élément d’identité visuelle. Le site adoptera une esthétique sombre, contrastée et soignée, avec des accents rouge-orangé inspirés de l’image « LUST ».
+Le site utilise une esthétique éditoriale claire en ivoire et bleu glacier, avec un mode sombre Blue Night. Les images de partage social doivent rester cohérentes avec le nom et les métadonnées LUST DEV.
 
 ## Sources consultées
 

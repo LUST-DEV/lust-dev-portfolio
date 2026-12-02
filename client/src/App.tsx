@@ -43,7 +43,6 @@ function DeferredParticles() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(max-width: 640px), (prefers-reduced-motion: reduce)").matches) return;
     const idle = window.requestIdleCallback?.(() => setEnabled(true), { timeout: 1400 });
     const fallback = window.setTimeout(() => setEnabled(true), 1400);
     return () => {

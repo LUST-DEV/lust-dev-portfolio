@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { ArrowLeft, ArrowUp, List, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUp, List, Moon, ShieldCheck, Sun } from "lucide-react";
 import { localizedPath, useLanguage } from "@/contexts/LanguageContext";
+import { useTheme } from "@/contexts/ThemeContext";
 
 type LegalKind = "terms" | "privacy";
 type LegalSection = { title: string; body: string };
@@ -42,6 +43,7 @@ function renderBody(text: string) {
 
 export default function LegalPage({ kind }: { kind: LegalKind }) {
   const { language, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const page = content[kind];
 
   useEffect(() => {
@@ -53,7 +55,19 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
       <div className="legal-shell">
         <nav className="legal-topbar" aria-label={t("Navigation légale")}>
           <a href={localizedPath("/", language)} className="legal-back"><ArrowLeft size={16} /> {t("Retour au portfolio")}</a>
-          <span className="legal-status"><i /> {t("DOCUMENT PUBLIC")}</span>
+          <div className="legal-topbar-actions">
+            <span className="legal-status"><i /> {t("DOCUMENT PUBLIC")}</span>
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={() => toggleTheme?.()}
+              aria-label={theme === "light" ? t("Activer le mode sombre") : t("Activer le mode clair")}
+              title={theme === "light" ? t("Activer le mode sombre") : t("Activer le mode clair")}
+            >
+              <span className="theme-toggle-icon" aria-hidden="true">{theme === "light" ? <Moon size={15} /> : <Sun size={15} />}</span>
+              <span>{theme === "light" ? t("Sombre") : t("Clair")}</span>
+            </button>
+          </div>
         </nav>
         <header className="legal-header">
           <p className="eyebrow"><ShieldCheck size={15} /> {t(page.eyebrow)}</p>

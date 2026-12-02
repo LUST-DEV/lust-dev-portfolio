@@ -82,7 +82,7 @@ export default function ProjectDetail({ params }: ProjectDetailProps) {
     <div className="project-detail-page">
       <header className="project-detail-header">
         <Link className="brand-lockup" href={localizedPath("/", language)} aria-label={t("LUST DEV, revenir en haut")}>
-          <span className="brand-badge"><img src={`${import.meta.env.BASE_URL}lust-mark.svg`} alt="" className="brand-mark" /></span>
+          <span className="brand-badge"><img width="128" height="128" src={`${import.meta.env.BASE_URL}lust-mark.svg`} alt="" className="brand-mark" /></span>
           <span className="brand-wordmark">LUST<span>DEV</span></span>
         </Link>
         <Link className="project-back-link" href={localizedPath("/", language) + "#work"}>

@@ -17,9 +17,9 @@
   --line-strong: #adc5de;
   --particle-color: #5aa8f5;
   --particle-glow: #dcecff;
-  --accent-layer: #c09891;
-  --accent-layer-strong: #775144;
-  --accent-layer-soft: #bea8a7;
+  --accent-layer: #8db9e8;
+  --accent-layer-strong: #4877ad;
+  --accent-layer-soft: #6d8fb7;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --radius: 1rem;
 }
@@ -51,7 +51,7 @@ button { font: inherit; }
 .brand-lockup { display: inline-flex; align-items: center; gap: .72rem; font-family: "Space Grotesk", sans-serif; font-size: .96rem; font-weight: 700; letter-spacing: .13em; }
 .brand-badge { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-strong); border-radius: .85rem; background: var(--white); box-shadow: .2rem .25rem 0 var(--sky); transform: rotate(-3deg); transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out); }
 .brand-lockup:hover .brand-badge, .brand-lockup:focus-visible .brand-badge { transform: rotate(0deg) translateY(-2px); box-shadow: .28rem .34rem 0 var(--coral); }
-.brand-mark { width: 2.2rem; height: 2.2rem; object-fit: contain; }
+.brand-mark { width: 2.2rem; height: 2.2rem; aspect-ratio: 1; object-fit: contain; }
 .brand-wordmark span, .footer-mark span { color: var(--coral-deep); margin-left: .13rem; }
 .main-nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 3rem); font-family: "Space Grotesk", sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .main-nav a { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink-soft); transition: color 180ms var(--ease-out), transform 180ms var(--ease-out); }
@@ -99,7 +99,7 @@ h1 em, h2 span, .closing-section em { color: var(--coral-deep); font-style: norm
 .hero-visual { align-self: center; position: relative; animation: reveal-up 700ms 90ms var(--ease-out) both; }
 .image-frame { position: relative; overflow: hidden; border: 1px solid rgba(32,48,74,.2); border-radius: 1.15rem; background: var(--ink); box-shadow: 1rem 1.1rem 0 color-mix(in srgb, var(--coral), transparent 80%); transform: rotate(1.8deg); transition: transform 350ms var(--ease-out), box-shadow 350ms var(--ease-out); }
 .image-frame:hover { transform: rotate(0deg) translate(-3px, -3px); box-shadow: .7rem .8rem 0 color-mix(in srgb, var(--coral), transparent 66%); }
-.image-frame img { display: block; width: 100%; aspect-ratio: 1.5 / 1; object-fit: cover; filter: saturate(.95) contrast(1.02); }
+.image-frame img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; filter: saturate(.95) contrast(1.02); }
 .image-scanline { position: absolute; inset: 14% 0 auto; height: 2px; background: color-mix(in srgb, var(--sky-deep), transparent 20%); animation: image-scan 5s var(--ease-out) infinite; }
 .image-stamp { position: absolute; right: .85rem; bottom: .75rem; padding: .3rem .52rem; border-radius: 999px; color: var(--white); background: rgba(32,48,74,.76); font-family: "Space Grotesk", sans-serif; font-size: .56rem; letter-spacing: .12em; }
 .visual-meta { display: flex; justify-content: space-between; color: var(--ink-soft); font-family: "Space Grotesk", sans-serif; font-size: .57rem; letter-spacing: .13em; }
@@ -221,7 +221,7 @@ h2 { font-size: clamp(3.2rem, 6.4vw, 6.5rem); }
 .network-visual { position: relative; isolation: isolate; min-height: 19rem; overflow: hidden; border: 1px solid rgba(32,48,74,.18); border-radius: 1rem; background: var(--ink); box-shadow: .55rem .6rem 0 rgba(32,48,74,.12); }
 .network-visual::before { position: absolute; z-index: 1; left: .8rem; top: .8rem; color: var(--white); font-family: "Space Grotesk", sans-serif; font-size: .56rem; font-weight: 700; letter-spacing: .11em; pointer-events: none; content: "CONNECT / LUST DEV"; }
 .network-visual::after { position: absolute; z-index: 0; inset: 0; background: linear-gradient(180deg, rgba(32,48,74,.02), rgba(32,48,74,.68)); content: ""; pointer-events: none; }
-.network-visual img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; min-height: 19rem; object-fit: cover; opacity: .62; filter: saturate(.72); }
+.network-visual img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; min-height: 19rem; aspect-ratio: 5 / 4; object-fit: cover; opacity: .62; filter: saturate(.72); }
 .earth-interaction { position: absolute; z-index: 2; inset: 3.5rem .1rem 5.5rem; display: grid; place-items: center; overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .earth-interaction:active { cursor: grabbing; }
 .earth-gesture { position: relative; width: 100%; height: 100%; transform-origin: center; will-change: transform; }
@@ -254,22 +254,11 @@ h2 { font-size: clamp(3.2rem, 6.4vw, 6.5rem); }
 .view-switch { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
 .view-switch button { min-height: 1.85rem; border: 1px solid rgba(255,255,255,.2); border-radius: .35rem; color: rgba(247,244,239,.62); background: rgba(3,7,13,.72); font-family: "Space Grotesk", sans-serif; font-size: .52rem; font-weight: 700; letter-spacing: .12em; cursor: pointer; pointer-events: auto; transition: color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease; }
 .view-switch button:hover, .view-switch button:focus-visible, .view-switch button.is-selected { color: #f2f7ff; border-color: var(--glow, #72b8ff); background: color-mix(in srgb, var(--glow, #72b8ff), transparent 84%); box-shadow: 0 0 .75rem color-mix(in srgb, var(--glow, #72b8ff), transparent 65%); }
-.network-visual.is-planet-mode { position: fixed; z-index: 1200; inset: 0; width: 100vw; height: 100dvh; min-width: 100vw; max-width: none; min-height: 100dvh; max-height: none; overflow: hidden; border: 0; border-radius: 0; background: radial-gradient(circle at 50% 42%, #10243b 0%, #06101d 52%, #02060c 100%); box-shadow: none; }
-.network-visual.is-planet-mode::before { z-index: 4; top: calc(1rem + env(safe-area-inset-top)); left: 0; width: 100%; color: #eef7ff; font-size: .72rem; text-align: center; content: "EARTH / LUST DEV"; }
-.network-visual.is-planet-mode::after { display: none; }
-.network-visual.is-planet-mode .earth-interaction { z-index: 2; inset: calc(3.5rem + env(safe-area-inset-top)) 0 8.7rem; }
-.network-visual.is-planet-mode .earth-visual { inset: 6% -5%; width: 110%; height: 88%; object-fit: cover; }
-.network-visual.is-planet-mode .network-coordinates, .network-visual.is-planet-mode .network-bot { display: none; }
-.network-visual.is-planet-mode .network-telemetry { inset: auto .75rem calc(.65rem + env(safe-area-inset-bottom)); right: auto; left: 50%; width: min(28rem, calc(100vw - 1.5rem)); height: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: end; gap: .4rem; transform: translateX(-50%); }
-.network-visual.is-planet-mode .telemetry-cards { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
-.network-visual.is-planet-mode .telemetry-row { min-width: 0; min-height: 2.65rem; flex-direction: column; align-items: flex-start; justify-content: center; gap: .22rem; padding: .38rem; font-size: .49rem; }
-.network-visual.is-planet-mode .telemetry-row span, .network-visual.is-planet-mode .telemetry-row strong { font-size: .49rem; }
-.network-visual.is-planet-mode .telemetry-row strong { overflow-wrap: anywhere; }
-.network-visual.is-planet-mode .planet-controls { display: contents; }
-.network-visual.is-planet-mode .glow-control { grid-column: 1; min-height: 2.65rem; gap: .35rem; padding: .25rem; font-size: .48rem; letter-spacing: .08em; }
-.network-visual.is-planet-mode .planet { width: 1.75rem; height: 1.75rem; }
-.network-visual.is-planet-mode .view-switch { grid-column: 2; gap: .3rem; }
-.network-visual.is-planet-mode .view-switch button { min-height: 2.65rem; font-size: .49rem; letter-spacing: .08em; }
+.network-visual.is-planet-mode { background: radial-gradient(circle at 50% 34%, #10243b 0%, #06101d 58%, #02060c 100%); }
+.network-visual.is-planet-mode::before { content: "EARTH / LUST DEV"; }
+.network-visual.is-planet-mode .earth-interaction { z-index: 2; inset: 3.5rem .1rem 5.5rem; }
+.network-visual.is-planet-mode .earth-visual { inset: 8% 16% 6%; width: 68%; height: 86%; min-height: 0; max-width: 13rem; object-fit: contain; }
+.network-visual.is-planet-mode .network-telemetry { z-index: 3; }
 .network-visual.is-planet-mode .network-telemetry, .network-visual.is-planet-mode .telemetry-row { pointer-events: none; }
 .network-visual.is-planet-mode .glow-control, .network-visual.is-planet-mode .view-switch button { pointer-events: auto; }
 .team-section { background: var(--paper); }
@@ -299,6 +288,7 @@ h2 { font-size: clamp(3.2rem, 6.4vw, 6.5rem); }
 .legal-page { min-height: 100vh; padding: 2rem 1.25rem 5rem; background: radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--sky), transparent 22%), transparent 26rem), color-mix(in srgb, var(--paper), transparent 18%); }
 .legal-shell { max-width: 54rem; margin: 0 auto; }
 .legal-topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 6.5rem; }
+.legal-topbar-actions { display: flex; align-items: center; gap: .75rem; }
 .legal-back { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink-soft); font-family: "Space Grotesk", sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: color 180ms var(--ease-out), transform 180ms var(--ease-out); }
 .legal-back:hover, .legal-back:focus-visible { color: var(--coral-deep); transform: translateX(-3px); }
 .legal-status { display: inline-flex; align-items: center; gap: .45rem; color: var(--sky-deep); font-family: "Space Grotesk", sans-serif; font-size: .58rem; font-weight: 700; letter-spacing: .12em; }

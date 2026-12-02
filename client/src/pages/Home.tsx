@@ -1,6 +1,5 @@
 // Style system: Atelier éditorial — portfolio professionnel, espaces aérés, palette ivoire/encre/corail et interactions discrètes.
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { useTheme } from "@/contexts/ThemeContext";
 import { languageCodes, languageNames, localizedPath, useLanguage } from "@/contexts/LanguageContext";
 import { projects } from "@/data/projects";
@@ -246,13 +245,10 @@ export default function Home() {
     }
     const currentFocus = document.activeElement;
     planetReturnFocus.current = currentFocus instanceof HTMLElement ? currentFocus : null;
-    const previousOverflow = document.body.style.overflow;
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setShowPlanet(false); };
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);
     const focusFrame = window.requestAnimationFrame(() => earthDialogRef.current?.querySelector<HTMLButtonElement>(".glow-control")?.focus());
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
       window.cancelAnimationFrame(focusFrame);
     };
@@ -355,7 +351,7 @@ export default function Home() {
         earthGestureStart.current = gesture;
       }
       const distance = Math.hypot(second.x - first.x, second.y - first.y);
-      setEarthZoom(Math.max(0.75, Math.min(2.5, gesture.zoom * distance / Math.max(1, gesture.distance))));
+      setEarthZoom(Math.max(0.9, Math.min(1.15, gesture.zoom * distance / Math.max(1, gesture.distance))));
       return;
     }
     let gesture = earthGestureStart.current;
@@ -375,15 +371,22 @@ export default function Home() {
       earthGestureStart.current = null;
     }
   };
+  const handleEarthKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = event.shiftKey ? 30 : 12;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      setEarthRotation((rotation) => rotation + (event.key === "ArrowLeft" ? -step : step));
+    }
+  };
 
   return (
-    <div className={`site-shell theme-${theme}`} aria-hidden={showPlanet}>
+    <div className={`site-shell theme-${theme}`}>
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
 
       <header className="site-header">
         <a className="brand-lockup" href="#top" onClick={closeMenu} aria-label={t("LUST DEV, revenir en haut")}>
-          <span className="brand-badge"><img src={`${import.meta.env.BASE_URL}lust-mark.svg`} alt="" className="brand-mark" /></span>
+          <span className="brand-badge"><img width="128" height="128" src={`${import.meta.env.BASE_URL}lust-mark.svg`} alt="" className="brand-mark" /></span>
           <span className="brand-wordmark">LUST<span>DEV</span></span>
         </a>
 
@@ -468,7 +471,7 @@ export default function Home() {
           <div className="hero-visual">
             <div className="visual-meta visual-meta-top"><span>VISUAL_001</span><span>640×426</span></div>
             <div className="image-frame">
-              <img src={`${import.meta.env.BASE_URL}lust-hero.svg`} alt={t("Composition graphique LUST DEV sur fond bleu nuit")} />
+              <img width="1200" height="800" src={`${import.meta.env.BASE_URL}lust-hero.svg`} alt={t("Composition graphique LUST DEV sur fond bleu nuit")} />
               <div className="image-scanline" aria-hidden="true" />
               <span className="image-stamp">{t("LUST / SIGNAL")}</span>
             </div>
@@ -720,23 +723,20 @@ export default function Home() {
                 <a href={links.phone}><Phone size={16} aria-hidden="true" /><span>+1 829 478 6326</span></a>
               </div>
             </div>
-            <div className="network-visual" aria-hidden={showPlanet}>
-              {!showPlanet && <img src={`${import.meta.env.BASE_URL}lust-network.svg`} alt={t("Réseau LUST DEV")} />}
+            <div ref={earthDialogRef} className={`network-visual${showPlanet ? " is-planet-mode" : ""}`}>
+              {!showPlanet && <img width="700" height="560" src={`${import.meta.env.BASE_URL}lust-network.svg`} alt={t("Réseau LUST DEV")} loading="lazy" decoding="async" />}
               {!showPlanet && <span className="network-coordinates">48° / 02° / 26°</span>}
               {!showPlanet && <Bot className="network-bot" size={30} strokeWidth={1.2} />}
               {!showPlanet && <NetworkTelemetry showPlanet={false} onTogglePlanet={() => setShowPlanet(true)} />}
-            </div>
-            {showPlanet && typeof document !== "undefined" && createPortal(
-              <div ref={earthDialogRef} className="network-visual is-planet-mode" role="dialog" aria-modal="true" aria-label={t("Planète Terre stylisée, vue depuis l’espace")} tabIndex={-1}>
-                <div className="earth-interaction" role="group" aria-label={t("Planète Terre stylisée, vue depuis l’espace")} onPointerDown={startEarthGesture} onPointerMove={moveEarthGesture} onPointerUp={endEarthGesture} onPointerCancel={endEarthGesture}>
+              {showPlanet && <>
+                <div className="earth-interaction" role="group" tabIndex={0} aria-label={t("Planète Terre stylisée, vue depuis l’espace")} onKeyDown={handleEarthKeyDown} onPointerDown={startEarthGesture} onPointerMove={moveEarthGesture} onPointerUp={endEarthGesture} onPointerCancel={endEarthGesture}>
                   <div className="earth-gesture" style={{ transform: `rotate(${earthRotation}deg) scale(${earthZoom})` }}>
-                    <img className="earth-visual" src={`${import.meta.env.BASE_URL}lust-earth.svg`} alt="" draggable={false} />
+                    <img width="700" height="560" className="earth-visual" src={`${import.meta.env.BASE_URL}lust-earth.svg`} alt="" loading="lazy" decoding="async" draggable={false} />
                   </div>
                 </div>
                 <NetworkTelemetry showPlanet onTogglePlanet={() => setShowPlanet(false)} />
-              </div>,
-              document.body,
-            )}
+              </>}
+            </div>
           </div>
         </section>
 

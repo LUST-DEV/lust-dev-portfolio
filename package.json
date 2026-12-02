@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite --host",
     "build": "NODE_ENV=production vite build && NODE_ENV=production node scripts/generate-route-metadata.mjs && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",

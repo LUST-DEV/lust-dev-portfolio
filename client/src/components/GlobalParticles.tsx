@@ -1,9 +1,26 @@
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
-const drops = Array.from({ length: 42 }, (_, index) => index);
-const stars = Array.from({ length: 9 }, (_, index) => index);
+const desktopDrops = Array.from({ length: 42 }, (_, index) => index);
+const compactDrops = Array.from({ length: 24 }, (_, index) => index);
+const desktopStars = Array.from({ length: 9 }, (_, index) => index);
+const compactStars = Array.from({ length: 4 }, (_, index) => index);
 
 export default function GlobalParticles() {
+  const [compact, setCompact] = useState(() => (
+    typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches
+  ));
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 640px)");
+    const update = () => setCompact(media.matches);
+    update();
+    media.addEventListener?.("change", update);
+    return () => media.removeEventListener?.("change", update);
+  }, []);
+
+  const drops = compact ? compactDrops : desktopDrops;
+  const stars = compact ? compactStars : desktopStars;
+
   return (
     <div className="global-particles" aria-hidden="true">
       {drops.map(index => (

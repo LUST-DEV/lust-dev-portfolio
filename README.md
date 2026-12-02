@@ -88,14 +88,14 @@ Les statistiques et cartes sont générées à partir de `LUST-DEV`. GitHub ne f
 </p>
 <p align="center">
   <a href="https://github.com/LUST-DEV/lust-dev-portfolio"><img src="https://github-readme-stats.vercel.app/api/pin/?username=LUST-DEV&amp;repo=lust-dev-portfolio&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;text_color=C1E8FF" alt="Dépôt LUST DEV Portfolio de LUST-DEV" /></a>
-  <a href="https://github.com/LUST-DEV?tab=repositories"><img src="https://img.shields.io/badge/Explorer-tous%20les%20d%C3%A9p%C3%B4ts-C09891?style=for-the-badge&amp;logo=github&amp;logoColor=050609" alt="Explorer tous les dépôts" /></a>
+  <a href="https://github.com/LUST-DEV?tab=repositories"><img src="https://img.shields.io/badge/Explorer-tous%20les%20d%C3%A9p%C3%B4ts-5483B3?style=for-the-badge&amp;logo=github&amp;logoColor=050609" alt="Explorer tous les dépôts" /></a>
 </p>
 
 ## Démarrage rapide
 
 ### Prérequis
 
-- Node.js 20 ou supérieur
+- Node.js 22.12 ou supérieur
 - pnpm 10 ou supérieur
 
 ### Installation
@@ -123,7 +123,6 @@ pnpm run dev
 ```text
 ├── client/          # Interface React, pages et ressources publiques
 ├── server/          # Serveur Express, headers et rate limiting
-├── shared/          # Constantes partagées
 ├── scripts/         # Génération des pages localisées et du sitemap
 ├── patches/         # Correctifs ciblés de dépendances
 ├── assets/          # Visuels utilisés par ce README

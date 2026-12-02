@@ -45,49 +45,28 @@ L’idée est simple : construire publiquement, documenter les étapes utiles et
 ## Activité GitHub
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=LUST-DEV&amp;show_icons=true&amp;include_all_commits=true&amp;count_private=true&amp;rank=true&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;icon_color=C09891&amp;text_color=C1E8FF" height="180" alt="Statistiques GitHub et classement LUST DEV" />
-  <img src="https://streak-stats.demolab.com/?user=LUST-DEV&amp;theme=tokyonight&amp;hide_border=true&amp;background=050609&amp;ring=7DA0CA&amp;fire=C09891&amp;currStreakLabel=C1E8FF" height="180" alt="Streak GitHub de LUST DEV" />
+  <img src="https://github-stats-extended.vercel.app/api?username=LUST-DEV&amp;show_icons=true&amp;theme=dark&amp;hide_border=true&amp;count_private=true" height="180" alt="Statistiques GitHub de LUST DEV" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=LUST-DEV&amp;theme=dark&amp;hide_border=true" height="180" alt="Série de contributions GitHub de LUST DEV" />
 </p>
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=LUST-DEV&amp;layout=compact&amp;langs_count=8&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;text_color=C1E8FF" height="180" alt="Langages les plus utilisés par LUST DEV" />
+  <img src="https://github-stats-extended.vercel.app/api/top-langs?username=LUST-DEV&amp;layout=compact&amp;langs_count=8&amp;theme=dark&amp;hide_border=true" height="180" alt="Langages les plus utilisés par LUST DEV" />
 </p>
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=LUST-DEV&amp;show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;text_color=C1E8FF" height="180" alt="Contributions publiques du compte GitHub LUST-DEV" />
-</p>
-
-## Profil, achievements et trophées officiels
-
-<table align="center">
-  <tr>
-    <td align="center" width="170">
-      <a href="https://github.com/LUST-DEV">
-        <img src="https://avatars.githubusercontent.com/u/233202585?v=4" width="112" height="112" alt="Photo publique de Lusty Joseph Gregoire, compte GitHub LUST-DEV" />
-      </a>
-    </td>
-    <td>
-      <strong>Lusty Joseph Gregoire · LUST DEV</strong><br />
-      Les achievements et trophées visibles sont ceux du compte GitHub officiel <a href="https://github.com/LUST-DEV">LUST-DEV</a> uniquement.<br />
-      <a href="https://github.com/LUST-DEV?tab=achievements"><img src="https://img.shields.io/badge/Voir%20mes%20achievements-GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Voir les achievements GitHub de Lusty Joseph Gregoire, compte LUST-DEV" /></a>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
+  <a href="https://github.com/LUST-DEV?tab=achievements"><img src="https://img.shields.io/badge/GitHub-Troph%C3%A9es%20officiels-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Trophées officiels du compte GitHub LUST-DEV" /></a>
   <img src="https://img.shields.io/github/stars/LUST-DEV?style=for-the-badge&amp;logo=github&amp;label=Stars%20des%20dépôts&amp;color=C09891" alt="Stars des dépôts publics de LUST-DEV" />
-  <img src="https://img.shields.io/github/followers/LUST-DEV?style=for-the-badge&amp;logo=github&amp;label=Followers%20de%20LUST-DEV&amp;color=5483B3" alt="Followers du compte GitHub LUST-DEV" />
-  <img src="https://img.shields.io/github/repos/LUST-DEV?style=for-the-badge&amp;logo=github&amp;label=Dépôts%20publics&amp;color=7DA0CA" alt="Nombre de dépôts publics du compte LUST-DEV" />
+  <img src="https://img.shields.io/github/followers/LUST-DEV?style=for-the-badge&amp;logo=github&amp;label=Followers&amp;color=5483B3" alt="Followers du compte GitHub LUST-DEV" />
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FLUST-DEV&amp;query=public_repos&amp;label=Public%20repos&amp;color=7DA0CA&amp;style=for-the-badge" alt="Nombre de dépôts publics de LUST-DEV" />
 </p>
-
-Les statistiques et cartes sont générées à partir de `LUST-DEV`. GitHub ne fournit pas de fichier image public et stable pour exporter automatiquement chaque trophée : le lien officiel ci-dessus ouvre donc la page réelle des achievements, sans fabriquer de trophée ni attribuer un badge à un autre profil.
+<p align="center"><sub>Cartes et badges associés au compte officiel <a href="https://github.com/LUST-DEV">LUST-DEV</a> · le badge des trophées ouvre ses achievements GitHub.</sub></p>
 
 ## Projets mis en avant
 
 <p align="center">
-  <a href="https://github.com/LUST-DEV/GOKU-MD"><img src="https://github-readme-stats.vercel.app/api/pin/?username=LUST-DEV&amp;repo=GOKU-MD&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;text_color=C1E8FF" alt="Dépôt GOKU-MD" /></a>
-  <a href="https://github.com/LUST-DEV/SavageHackCheck"><img src="https://github-readme-stats.vercel.app/api/pin/?username=LUST-DEV&amp;repo=SavageHackCheck&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;text_color=C1E8FF" alt="Dépôt SavageHackCheck" /></a>
+  <a href="https://github.com/LUST-DEV/GOKU-MD"><img src="https://github-stats-extended.vercel.app/api/pin/?username=LUST-DEV&amp;repo=GOKU-MD&amp;theme=dark&amp;hide_border=true" alt="Dépôt GOKU-MD" /></a>
+  <a href="https://github.com/LUST-DEV/SavageHackCheck"><img src="https://github-stats-extended.vercel.app/api/pin/?username=LUST-DEV&amp;repo=SavageHackCheck&amp;theme=dark&amp;hide_border=true" alt="Dépôt SavageHackCheck" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/LUST-DEV/lust-dev-portfolio"><img src="https://github-readme-stats.vercel.app/api/pin/?username=LUST-DEV&amp;repo=lust-dev-portfolio&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=050609&amp;title_color=7DA0CA&amp;text_color=C1E8FF" alt="Dépôt LUST DEV Portfolio de LUST-DEV" /></a>
+  <a href="https://github.com/LUST-DEV/lust-dev-portfolio"><img src="https://github-stats-extended.vercel.app/api/pin/?username=LUST-DEV&amp;repo=lust-dev-portfolio&amp;theme=dark&amp;hide_border=true" alt="Dépôt LUST DEV Portfolio de LUST-DEV" /></a>
   <a href="https://github.com/LUST-DEV?tab=repositories"><img src="https://img.shields.io/badge/Explorer-tous%20les%20d%C3%A9p%C3%B4ts-5483B3?style=for-the-badge&amp;logo=github&amp;logoColor=050609" alt="Explorer tous les dépôts" /></a>
 </p>
 
